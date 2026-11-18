@@ -19,6 +19,8 @@ const shotNoFull = (slug: string) => ({ desktop: `assets/cases/${slug}-desktop.w
 const old = (file: string) => ({ desktop: `assets/old-site/sites/${file}` });
 
 export const cases: Case[] = [
+  { slug: 'sluchainosti', name: 'Случайности', url: 'https://stasjuicytrax-arch.github.io/Banquet/',
+    about: 'Сайт банкетной площадки в Перми с галереей, видеообзором территории и расчётом стоимости праздника.', shots: shot('sluchainosti') },
   { slug: 'karaoke-rave', name: 'Караоке Рейв', url: 'https://karaokerave.ru/',
     about: 'Караоке с живым оркестром: афиша, покупка билетов, фотогалерея и заявки для организаторов.', shots: shot('karaoke-rave') },
   { slug: 'sunrise-republic', name: 'Sunrise Republic', url: 'https://sunriserepublicasia.com/',
