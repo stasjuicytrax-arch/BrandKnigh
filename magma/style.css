@@ -147,7 +147,12 @@ p, h1, h2, h3 { margin: 0; }
   color: var(--ink);
   transform: translateY(3px);
 }
-.hero__title { position: relative; font-weight: 560; }
+.hero__title {
+  --project-size: clamp(25px, 4.65vw, 70px);
+  position: relative;
+  padding-block-end: calc(var(--project-size) * .39);
+  font-weight: 560;
+}
 .hero__name {
   display: block;
   width: fit-content;
@@ -160,9 +165,9 @@ p, h1, h2, h3 { margin: 0; }
 .hero__project {
   display: block;
   width: fit-content;
-  margin-top: .55em;
-  margin-inline-start: clamp(1px, 5vw, 78px);
-  font-size: clamp(25px, 4.65vw, 70px);
+  margin-top: .16em;
+  margin-inline-start: clamp(2px, .38vw, 6px);
+  font-size: var(--project-size);
   line-height: .95;
   letter-spacing: -.062em;
 }
@@ -302,21 +307,34 @@ p, h1, h2, h3 { margin: 0; }
   .masthead { min-height: 52px; border-radius: 10px; }
   .navigation { font-size: 14px; }
   .hero {
-    --hero-height: clamp(370px, 68svh, 580px);
-    padding-block-end: clamp(45px, 12vw, 80px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'art' 'title';
+    justify-content: stretch;
+    min-height: 0;
+    padding-block: 34px clamp(37px, 11vw, 69px);
   }
   .hero__intro {
-    position: absolute;
-    top: 34px;
-    left: 0;
+    grid-area: intro;
     margin: 0;
     gap: 10px;
     font-size: 14px;
   }
   .round-arrow { flex-basis: 36px; height: 36px; }
-  .hero__object { top: clamp(72px, 12svh, 118px); right: -4vw; width: min(92vw, 58svh, 560px); }
+  .hero__object {
+    position: relative;
+    grid-area: art;
+    inset: auto;
+    justify-self: end;
+    width: min(100%, 56svh, 380px);
+    aspect-ratio: 1.14;
+    overflow: clip;
+    margin-block-start: 4px;
+  }
+  .hero__object img, .hero__object canvas { height: auto; aspect-ratio: 1; }
   .hero__name { font-size: clamp(72px, 28.1vw, 179px); }
-  .hero__project { font-size: clamp(24px, 7.7vw, 46px); margin-inline-start: 2px; margin-top: .53em; }
+  .hero__title { --project-size: clamp(24px, 7.7vw, 46px); grid-area: title; padding-block-end: calc(var(--project-size) * .21); }
+  .hero__project { margin-inline-start: 2px; margin-top: .32em; }
   .estimate { padding-block-start: 10px; }
   .estimate__title { text-align: left; font-size: clamp(40px, 11vw, 65px); margin-bottom: 22px; }
   .estimate__grid { display: block; }
