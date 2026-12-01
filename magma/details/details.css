@@ -101,3 +101,7 @@
   .details__section { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .details__section > h2 { font-size: clamp(35px, 8vw, 53px); }
 }
+
+@media (max-width: 350px) {
+  .details-nav .navigation { gap: 8px; font-size: 13px; }
+}
