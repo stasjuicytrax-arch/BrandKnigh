@@ -1,49 +1,36 @@
 import {
-  ACESFilmicToneMapping, BufferAttribute, BufferGeometry, CanvasTexture, Curve,
+  ACESFilmicToneMapping, BufferAttribute, BufferGeometry, CanvasTexture, Group,
   EquirectangularReflectionMapping, Mesh, MeshStandardMaterial, PerspectiveCamera,
-  PMREMGenerator, Scene, SRGBColorSpace, Vector3, WebGLRenderer,
+  PMREMGenerator, Scene, SRGBColorSpace, WebGLRenderer,
 } from 'three';
 
-class Fold extends Curve {
-  getPoint(fraction, target = new Vector3()) {
-    const t = fraction * 2 * Math.PI;
-    const radius = 1.18 + .52 * Math.cos(3 * t + .18);
-    return target.set(
-      radius * Math.cos(2 * t),
-      radius * Math.sin(2 * t) * .92,
-      .57 * Math.sin(3 * t + .18) + .105 * Math.cos(t),
-    );
-  }
-}
-
-function polishedBand() {
-  const path = new Fold();
-  const segments = 256;
-  const sides = 26;
-  const frames = path.computeFrenetFrames(segments, true);
+function linkGeometry(width, depth, radial, thickness, exponent) {
+  const sweep = 200;
+  const sides = 40;
   const positions = [];
   const indices = [];
-  const cross = new Vector3();
+  const signedPower = (x, power) => Math.sign(x) * Math.abs(x) ** power;
+  const profile = Array.from({ length: sides }, (_, j) => {
+    const angle = j / sides * 2 * Math.PI;
+    return [radial * signedPower(Math.cos(angle), .71), thickness * signedPower(Math.sin(angle), .71)];
+  });
 
-  for (let i = 0; i <= segments; i++) {
-    const fraction = i / segments;
-    const t = fraction * Math.PI * 2;
-    const center = path.getPointAt(fraction);
-    const twist = t * 1.5 + .52 * Math.cos(t * 3);
-    const width = .30 + .083 * Math.sin(3 * t + .7) + .04 * Math.cos(5 * t);
-    const height = .171 + .032 * Math.cos(3 * t - .8);
+  // Sweep a softened rectangular section around the oval centre line.
+  for (let i = 0; i < sweep; i++) {
+    const t = i / sweep * 2 * Math.PI;
+    const x = width * signedPower(Math.cos(t), exponent);
+    const y = depth * signedPower(Math.sin(t), exponent);
+    const normalX = signedPower(x / width, 2 / exponent - 1) / width;
+    const normalY = signedPower(y / depth, 2 / exponent - 1) / depth;
+    const normalLength = Math.hypot(normalX, normalY);
+
     for (let j = 0; j < sides; j++) {
-      const angle = j / sides * Math.PI * 2;
-      const x = width * Math.cos(angle);
-      const y = height * Math.sin(angle);
-      cross.copy(center)
-        .addScaledVector(frames.normals[i], x * Math.cos(twist) - y * Math.sin(twist))
-        .addScaledVector(frames.binormals[i], x * Math.sin(twist) + y * Math.cos(twist));
-      positions.push(cross.x, cross.y, cross.z);
-      if (i === segments) continue;
-      const a = i * sides + j;
-      const b = i * sides + (j + 1) % sides;
-      indices.push(a, b, a + sides, b, b + sides, a + sides);
+      const [radius, z] = profile[j];
+      positions.push(x + radius * normalX / normalLength, y + radius * normalY / normalLength, z);
+      const next = (j + 1) % sides;
+      const row = i * sides;
+      const nextRow = ((i + 1) % sweep) * sides;
+      indices.push(row + j, nextRow + j, row + next, row + next, nextRow + j, nextRow + next);
     }
   }
 
@@ -93,11 +80,11 @@ export function makeSculpture(canvas, pixelRatio = 1, detail = false) {
   renderer.setClearColor(0, 0);
   renderer.setPixelRatio(pixelRatio);
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.22;
+  renderer.toneMappingExposure = 1.24;
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(35, 1, .1, 50);
-  camera.position.z = detail ? 7.7 : 7.2;
+  camera.position.z = detail ? 7.1 : 8.3;
   const source = studioTexture();
   const generator = new PMREMGenerator(renderer);
   const environment = generator.fromEquirectangular(source);
@@ -105,10 +92,17 @@ export function makeSculpture(canvas, pixelRatio = 1, detail = false) {
   source.dispose();
   generator.dispose();
 
-  const geometry = polishedBand();
-  const material = new MeshStandardMaterial({ color: 0xf0f0ee, metalness: 1, roughness: .145, envMapIntensity: 1.13 });
-  const object = new Mesh(geometry, material);
+  const material = new MeshStandardMaterial({ color: 0xf2f2ef, metalness: 1, roughness: .142, envMapIntensity: 1.1 });
+  const wide = new Mesh(linkGeometry(1.05, .83, .195, .128, .79), material);
+  const slim = new Mesh(linkGeometry(1, .67, .165, .132, .92), material);
+  wide.position.x = -.52;
+  slim.position.x = .55;
+  slim.rotation.x = Math.PI / 2;
+
+  const object = new Group();
+  object.add(wide, slim);
   scene.add(object);
+  const [pitch, yaw, roll] = detail ? [.62, -.32, -.66] : [-.49, -.41, .67];
   let size = 0;
 
   function draw(progress = 1) {
@@ -119,17 +113,14 @@ export function makeSculpture(canvas, pixelRatio = 1, detail = false) {
       renderer.setSize(size, size, false);
     }
 
-    const turn = Math.sin(Math.PI * progress) * (1 - .25 * progress);
-    object.rotation.set(
-      detail ? .95 : .49 - .28 * turn,
-      detail ? -.62 : -.33 + .47 * turn,
-      detail ? .37 : -.42 + .09 * turn,
-    );
+    const turn = Math.sin(Math.PI * progress) ** 2;
+    object.rotation.set(pitch + .21 * turn, yaw + .32 * turn, roll - .14 * turn);
     renderer.render(scene, camera);
   }
 
   function dispose() {
-    geometry.dispose();
+    wide.geometry.dispose();
+    slim.geometry.dispose();
     material.dispose();
     environment.dispose();
     renderer.dispose();
