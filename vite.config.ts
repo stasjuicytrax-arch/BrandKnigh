@@ -14,6 +14,7 @@ export default defineConfig({
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         policy: fileURLToPath(new URL('./policy/index.html', import.meta.url)),
         dev: fileURLToPath(new URL('./dev/index.html', import.meta.url)),
+        magma: fileURLToPath(new URL('./magma/index.html', import.meta.url)),
       },
       output: {
         // three грузится отдельным чанком после первого кадра (TZ.md §6). Остальные зависимости — в vendor,

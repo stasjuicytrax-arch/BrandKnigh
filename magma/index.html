@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f8f8f8" />
+    <meta name="description" content="Коммерческое предложение BrandKnight по разработке фирменного стиля «Магма Цех событий»." />
+    <meta property="og:title" content="Магма Цех событий — предложение BrandKnight" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:url" content="https://brandknight.ru/magma/" />
+    <title>Магма Цех событий — предложение BrandKnight</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">К содержанию</a>
+    <div class="grain" aria-hidden="true"></div>
+    <svg class="filters" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="magma-glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="magma-glass-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="32" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <header class="masthead">
+      <span class="masthead__glass" aria-hidden="true"></span>
+      <a class="wordmark" href="https://brandknight.ru/" translate="no" aria-label="BrandKnight — сайт студии">BrandKnight</a>
+      <nav class="navigation" aria-label="На этой странице">
+        <a href="#estimate">Смета</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero frame" aria-labelledby="proposal-title">
+        <div class="hero__object" aria-hidden="true">
+          <img src="./chrome.webp" width="864" height="864" alt="" fetchpriority="high" />
+          <canvas></canvas>
+        </div>
+        <a class="hero__intro" href="#estimate">
+          <span class="round-arrow" aria-hidden="true"></span>
+          <span>Коммерческое предложение<br />на разработку фирменного стиля</span>
+        </a>
+        <h1 id="proposal-title" class="hero__title">
+          <span class="hero__name">Магма</span>
+          <span class="hero__project">Цех событий</span>
+        </h1>
+      </section>
+
+      <section id="estimate" class="estimate frame" aria-labelledby="estimate-title">
+        <h2 id="estimate-title" class="estimate__title">Состав работ</h2>
+        <div class="estimate__grid">
+          <div class="estimate__art" aria-hidden="true">
+            <img src="./chrome-detail.webp" width="736" height="736" alt="" loading="lazy" />
+          </div>
+          <article class="scope scope--logo">
+            <p class="scope__price">25 000&nbsp;₽</p>
+            <h3>Разработка логотипа</h3>
+            <p>Согласование визуального направления, разработка до трёх концепций и презентация вариантов на разных фонах и носителях.</p>
+            <p>Доработка выбранной концепции и подготовка векторных версий для совместного и раздельного использования «МАГМА» и «Цех событий».</p>
+          </article>
+          <article class="scope scope--guide">
+            <p class="scope__price">125 000&nbsp;₽</p>
+            <h3>Разработка гайдбука<br class="guide-break" /> и фирменных носителей</h3>
+            <ul>
+              <li>Правила использования логотипа, охранное поле и минимальные размеры.</li>
+              <li>Разработка цветовой системы с основной и дополнительной палитрами, кодами для печати и цифровых материалов, правилами сочетания цветов.</li>
+              <li>Разработка типографической системы со шрифтами, иерархией заголовков и правилами набора.</li>
+              <li>Разработка фирменного паттерна, его цветовых и инверсных версий, правил применения.</li>
+              <li>Дизайн всех фирменных носителей по ТЗ и примеры применения айдентики в гайдбуке.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="total frame" aria-labelledby="total-title">
+        <div class="total__panel">
+          <div class="total__copy">
+            <h2 id="total-title">Итого за проект</h2>
+            <p>Передача редактируемых исходников входит в стоимость.</p>
+          </div>
+          <p class="total__price">150 000&nbsp;₽</p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contacts" class="footer frame">
+      <h2 class="wordmark footer__name" translate="no">BrandKnight</h2>
+      <ul class="footer__links" aria-label="Ссылки на студию">
+        <li><a href="https://brandknight.ru/" translate="no">brandknight.ru <span class="external-arrow" aria-hidden="true"></span></a></li>
+        <li><a href="https://instagram.com/brandknight.design">Instagram <span class="external-arrow" aria-hidden="true"></span></a></li>
+      </ul>
+    </footer>
+    <script type="module" src="./page.js"></script>
+  </body>
+</html>
