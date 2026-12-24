@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>BrandKnight — анимация афиш и создание сайтов</title>
     <meta name="description" content="Анимируем афиши и рекламные креативы для вечеринок, клубов и брендов. Делаем сайты и пресс-киты, которые собирают заявки." />
-    <meta name="theme-color" content="#ECEEE8" />
+    <meta name="theme-color" content="#070a0a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -28,10 +28,134 @@
       ym(113849245, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
     </script>
     <!-- /Yandex.Metrika counter -->
+    <link rel="canonical" href="https://brandknight.ru/" />
+    <link rel="stylesheet" href="/src/landing.css" />
   </head>
   <body>
     <noscript><div><img src="https://mc.yandex.ru/watch/113849245" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="site-grain" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="star" viewBox="0 0 60 60"><path fill="currentColor" d="M26 0h8v20L48 6l6 6-14 14h20v8H40l14 14-6 6-14-14v20h-8V40L12 54l-6-6 14-14H0v-8h20L6 12l6-6 14 14Z"/></symbol>
+<clipPath id="silhouette" clipPathUnits="objectBoundingBox"><path transform="scale(.00125 .00069784)" d="M259 438 Q258 390 260 334 C270 235 354 181 446 194 Q536 207 578 308 L583 304 Q591 307 601 344 Q611 366 613 433 Q613 451 642 462 Q574 562 568 664 L480 624 Q542 678 562 767 L612 976 L648 1433 H18 L57 1123 L113 736 Q122 690 185 592 L262 570 L269 544 L221 516 Q254 488 259 438Z"/></clipPath><filter id="de-liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27256%27%20height%3D%27256%27%20viewBox%3D%270%200%20256%20256%27%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id%3D%27x%27%20x1%3D%270%27%20x2%3D%271%27%20y1%3D%270%27%20y2%3D%270%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23000%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23f00%27/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%27y%27%20x1%3D%270%27%20x2%3D%270%27%20y1%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23000%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230f0%27/%3E%3C/linearGradient%3E%0A%3Cfilter%20id%3D%27b%27%3E%3CfeGaussianBlur%20stdDeviation%3D%2710.667%27/%3E%3C/filter%3E%0A%3C/defs%3E%0A%3Crect%20width%3D%27256%27%20height%3D%27256%27%20fill%3D%27url%28%23x%29%27/%3E%0A%3Crect%20width%3D%27256%27%20height%3D%27256%27%20fill%3D%27url%28%23y%29%27%20style%3D%27mix-blend-mode%3Ascreen%27/%3E%0A%3Crect%20x%3D%2732%27%20y%3D%2732%27%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2732%27%20fill%3D%27%23808000%27%20filter%3D%27url%28%23b%29%27/%3E%0A%3C/svg%3E" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="32" xChannelSelector="R" yChannelSelector="G" />
+      </filter></defs></svg>
+<div id="top" class="wrap">
+<header>
+<div class="glass" aria-hidden="true"></div>
+<a class="brand" href="#top"><b>BRK</b>BrandKnight</a>
+<nav id="links" aria-label="Основное меню"><a href="#afishi">Афиши</a><a href="#video">Видео</a><a href="#sites">Сайты</a><a href="#brand">Графика</a><a href="#clients">Клиенты</a><a href="#contact">Контакты</a></nav>
+<a class="cta headcta" href="https://t.me/Stas_G13">Написать нам <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></a>
+<button id="menu" aria-label="Открыть меню" aria-controls="overlay" aria-expanded="false"></button>
+</header>
+<div id="overlay" hidden><div class="drawer"><nav aria-label="Разделы сайта"><a href="#afishi">Афиши</a><a href="#video">Видео</a><a href="#sites">Сайты</a><a href="#brand">Графика</a><a href="#clients">Клиенты</a><a href="#contact">Контакты</a></nav>
+<a class="cta" href="https://t.me/Stas_G13">Обсудить в Telegram <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></a></div></div>
+<div class="pointer" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div>
+<main><section class="hero" aria-label="Студия BrandKnight">
+<div class="portrait" aria-hidden="true"><div class="steel"><div class="armor"><img src="/assets/hero/knight-800.webp" alt="" width="800" height="1433" fetchpriority="high"><div class="light"></div></div></div>
+<div class="orbit back"><svg viewBox="0 0 540 500" fill="none"><defs><clipPath id="arc-back"><rect x="0" y="0" width="540" height="226"/></clipPath></defs>
+ <g transform="rotate(-17 270 230)" clip-path="url(#arc-back)">
+ <path d="M526 226 C526 268 412 302 270 302 S14 268 14 226 C14 185 128 151 270 151 S526 185 526 226 Z" stroke="#d2ff1f" stroke-width="1.15" opacity=".8"/>
+ </g></svg><canvas></canvas></div><div class="orbit front"><svg viewBox="0 0 540 500" fill="none"><defs><clipPath id="arc-front"><rect x="0" y="226" width="540" height="226"/></clipPath></defs>
+ <g transform="rotate(-17 270 230)" clip-path="url(#arc-front)">
+ <path d="M526 226 C526 268 412 302 270 302 S14 268 14 226 C14 185 128 151 270 151 S526 185 526 226 Z" stroke="#d2ff1f" stroke-width="1.15" opacity=".8"/>
+ </g></svg><canvas></canvas></div></div>
+<div class="headline"><p class="label"><svg><use href="#star"/></svg> Креативная студия</p>
+<h1><span>Дизайн</span> <span>для событий</span> <span class="highlight">и брендов</span></h1>
+<p class="intro">Анимируем афиши, создаём рекламные ролики и сайты для клубов, артистов и брендов.</p>
+<div class="heroActions"><a class="cta" href="https://t.me/Stas_G13">Обсудить в Telegram <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></a><a class="more" href="#work">К работам <span>↓</span></a></div></div>
+</section>
+<section id="hello" aria-label="Приветствие на разных языках" class="greeting">
+<p class="greeting-accessible">ПРИВЕТ, HALLO, BUENOS DÍAS, GUTEN TAG, OLÁ, MERHABA, 你好, HYVÄÄ PÄIVÄÄ, SZERVUSZ, ΓΕΙΆ ΣΑΣ, BONJOUR</p>
+<div aria-hidden="true" class="greeting-text">
+<div class="greeting-window"><div class="greeting-strip"><span class="greeting-sequence"><span class="greeting-word">ПРИВЕТ</span><span class="greeting-divider">//</span><span class="greeting-word">HALLO</span><span class="greeting-divider">//</span><span class="greeting-word">BUENOS DÍAS</span><span class="greeting-divider">//</span><span class="greeting-word">GUTEN TAG</span><span class="greeting-divider">//</span><span class="greeting-word">OLÁ</span><span class="greeting-divider">//</span><span class="greeting-word">MERHABA</span><span class="greeting-divider">//</span><span class="greeting-word">你好</span><span class="greeting-divider">//</span><span class="greeting-word">HYVÄÄ PÄIVÄÄ</span><span class="greeting-divider">//</span><span class="greeting-word">SZERVUSZ</span><span class="greeting-divider">//</span><span class="greeting-word">ΓΕΙΆ ΣΑΣ</span><span class="greeting-divider">//</span><span class="greeting-word">BONJOUR</span><span class="greeting-divider">//</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg></span></div></div>
+<div class="greeting-window"><div class="greeting-strip greeting-outline"><span class="greeting-sequence"><span class="greeting-word">ПРИВЕТ</span><span class="greeting-divider">//</span><span class="greeting-word">HALLO</span><span class="greeting-divider">//</span><span class="greeting-word">BUENOS DÍAS</span><span class="greeting-divider">//</span><span class="greeting-word">GUTEN TAG</span><span class="greeting-divider">//</span><span class="greeting-word">OLÁ</span><span class="greeting-divider">//</span><span class="greeting-word">MERHABA</span><span class="greeting-divider">//</span><span class="greeting-word">你好</span><span class="greeting-divider">//</span><span class="greeting-word">HYVÄÄ PÄIVÄÄ</span><span class="greeting-divider">//</span><span class="greeting-word">SZERVUSZ</span><span class="greeting-divider">//</span><span class="greeting-word">ΓΕΙΆ ΣΑΣ</span><span class="greeting-divider">//</span><span class="greeting-word">BONJOUR</span><span class="greeting-divider">//</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg></span></div></div>
+</div></section>
+
+<div class="picks" id="work">
+<a href="#sites"><img src="/assets/cases/djnagoo-mobile.webp" alt=""><div><small><span class="desktop-copy">Сайт</span><span class="phone-copy" lang="ru">Сайты</span></small><b>DJ NAGOO</b></div><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
+<a href="#video"><img src="/assets/videos/IzKDan8OnLU/poster.webp" alt=""><div><small><span class="desktop-copy">Видео</span><span class="phone-copy" lang="ru">Видеоанимации</span></small><b>Moonstone</b></div><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
+<a href="#posters"><img src="/assets/old-site/posters-static/6132-3630-Story_1_2.jpg" alt=""><div><small><span class="desktop-copy">Афиша</span><span class="phone-copy" lang="ru">Афиши</span></small><b>Ibiza</b></div><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
+</div>
+<section class="panel compare" id="afishi">
+<div class="copy">
+<p class="label">01 / Анимация афиш</p>
+<h2><span class="desktop-copy">Афиша<br>в <span class="highlight">движении</span></span><span class="phone-copy" lang="en">Motion <br><span class="highlight">Design</span></span></h2>
+<p class="intro">От портрета артиста до последней буквы в лайнапе. Оживим готовый макет или сделаем афишу с нуля.</p>
+<div class="seg" id="switch"><button data-split="100">До</button><button data-split="50" aria-pressed="true">Сравнить</button><button data-split="0">После</button></div>
+<p class="helper">Потяните разделитель, чтобы сравнить стоп-кадр и анимацию.</p>
+<a class="cta black" data-brief="анимацию афиши" href="https://t.me/Stas_G13">Заказать анимацию <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></a>
+</div>
+<div class="show">
+<div class="screen" style="--pct:50%">
+<video id="meg" muted loop playsinline poster="/assets/videos/meg-14june/poster.webp" preload="none" src="/assets/videos/meg-14june/loop.mp4"></video>
+<img class="static" alt="MEG, 14 июня — финальный кадр" src="/assets/videos/meg-14june/still.webp">
+<div class="divider"><b>‹ ›</b></div>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Сравнить неподвижную афишу и ролик" aria-valuetext="Стоп-кадр 50 процентов">
+</div>
+<div class="under"><b>MEG · 14 июня</b><button id="pause">Пуск</button></div></div></section>
+<section class="chapter" id="video"><div class="sectionTop"><div><p class="label">02 / Рекламные креативы</p><h2>Видеоролики</h2></div><div class="controls"><span id="vcount">01 / 22</span><button class="prev" aria-label="Предыдущий ролик"><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></button><button class="next" aria-label="Следующий ролик"><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></button></div></div>
+<div class="film">
+<div class="playing"><video id="player" muted playsinline loop preload="none" poster="/assets/videos/IzKDan8OnLU/poster.webp"></video><button class="enlarge" aria-label="Развернуть ролик"><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></button><button id="sound" aria-label="Включить звук" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="off" d="M16 10L21 15M21 10L16 15"/><path class="on" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><button id="playFilm">Пуск</button></div>
+<div class="filmSide"><div class="filmTitle"><small>Вертикальное видео &nbsp; / &nbsp; 9:16</small><h3 id="filmName" aria-live="polite">Moonstone · Маскарад 2.0</h3></div>
+<div id="reels" aria-label="Выбрать видео"></div>
+<div class="filmBottom"><p>22 ролика для вечеринок, клубов и концертов.</p><a class="cta" id="filmCTA" href="https://t.me/Stas_G13">Обсудить ролик <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></a></div>
+</div></div></section>
+<section id="posters" class="chapter">
+<div class="sectionTop"><div><p class="label">03 / Графический дизайн</p><h2>Статичные<br><span class="highlight">креативы</span></h2></div>
+<p class="aside">Анонс вечеринки, серия постеров на сезон или отдельная афиша для артиста.</p></div>
+<div class="wall" id="wall"></div>
+<div class="endrow"><a class="more" data-brief="дизайн афиши" href="https://t.me/Stas_G13">Обсудить афишу <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a></div>
+</section>
+<section class="panel web" id="sites">
+<div class="sectionTop"><div><p class="label">04 / Веб-дизайн и разработка · 18 проектов</p><h2>Сайты</h2></div>
+<div class="seg" id="device"><button data-device="desk" aria-pressed="true">Компьютер</button><button data-device="mobile">Телефон</button></div></div>
+<div class="webGrid"><div><div class="viewer">
+<div class="browserBar"><span>● ● ●</span><b id="webName"></b><button id="zoomSite" aria-label="Увеличить сайт"><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></button></div>
+<div class="scrollSite" tabindex="0" aria-label="Прокрутите макет внутри окна"><img id="siteImg" alt="" loading="lazy"></div>
+</div><div class="siteTip"><span id="tip">Прокрутите макет внутри окна ↓</span><button id="toTop">К началу ↑</button></div></div>
+<div class="webSide"><select id="sitePicker" aria-label="Выбрать сайт из 18 проектов"></select><div id="siteList"></div><p id="webAbout" aria-live="polite"></p>
+<div class="webActions"><a id="webCTA" class="cta black" href="https://t.me/Stas_G13">Обсудить сайт <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></a><a class="more" id="visit" href="https://djnagoo.site/">На сайт <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a></div></div></div>
+</section>
+<section class="chapter" id="brand"><div class="sectionTop"><div><p class="label">05 / Визуальный стиль</p><h2>Бренды в деталях</h2></div>
+<a class="cta" data-brief="фирменный стиль" href="https://t.me/Stas_G13">Обсудить дизайн <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></a></div>
+<div class="prints" id="prints"></div></section>
+<section class="panel rubik" id="mascot">
+<div class="cat"><img id="bodyCat" src="/assets/character/rubik.webp" alt="Rubik в оранжевой толстовке" loading="lazy"><div id="face" hidden></div></div>
+<div class="copy"><p class="label">06 / Бренд-персонажи</p><h2>Это Rubik</h2><p class="intro">Персонаж для «Рубим жарим». Выберите настроение, чтобы рассмотреть мимику героя.</p>
+<div id="moods"></div><button id="showCat" class="more">Показать в полный рост ↑</button>
+<a class="cta black" href="https://t.me/Stas_G13" data-brief="бренд-персонажа">Создать персонажа <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></a></div>
+</section>
+<section id="clients" class="chapter"><div class="sectionTop">
+<div><p class="label">07 / Клиенты</p><h2>С кем мы <br>работали</h2></div><button class="motion" aria-label="Остановить движение" aria-pressed="false"></button></div>
+<div class="partners"><div class="rail"><div class="track"><div class="row"><span><img loading="eager" src="/assets/old-site/clients/3061-6636-CV.png" alt="Sinoptik"></span><span><img loading="eager" src="/assets/old-site/clients/3734-3534-SVET_WHITE_PNG.png" alt="SVET"></span><span><img loading="eager" src="/assets/old-site/clients/3835-6432-Logo__White.png" alt="ФК «Динамо»"></span><span><img loading="eager" src="/assets/old-site/clients/3630-6439-1.png" alt="Рубим жарим"></span><span><img loading="eager" src="/assets/old-site/clients/3030-6535-5.png" alt="Digital Events"></span><span><img loading="eager" src="/assets/old-site/clients/6564-3065-_3_1.png" alt="PlayPark"></span><span><img loading="eager" src="/assets/old-site/clients/6436-3265-smallsize_on_transpa.png" alt="Citiwell"></span><span><img loading="eager" src="/assets/old-site/clients/3633-3333-RIFZA_png.png" alt="RIFZA"></span></div></div></div><div class="rail"><div class="track"><div class="row"><span><img loading="eager" src="/assets/old-site/clients/3535-6235-Logo_Png__2.png" alt="Genesis Agency"></span><span><img loading="eager" src="/assets/old-site/clients/3363-3031-pngegg_3.png" alt="Mercedes-Benz"></span><span><img loading="eager" src="/assets/old-site/clients/6231-6335-Logo_2.png" alt="RebelWay"></span><span><img loading="eager" src="/assets/old-site/clients/6266-6337-4.png" alt="Reactor Video"></span><span><img loading="eager" src="/assets/old-site/clients/3162-3230-Lukoil_logo-1068x601.png" alt="Лукойл"></span><span><img loading="eager" src="/assets/old-site/clients/3664-6531-_-1.png" alt="МТС Live"></span><span><img loading="eager" src="/assets/old-site/clients/3362-6136-MALogo.png" alt="Tsinist"></span></div></div></div></div></section>
+</main><footer id="contact">
+<div class="invitation">
+<div class="drawing" aria-hidden="true"><img src="/assets/hero/studio-lime.png" alt="" width="640" height="640"><canvas id="metal" width="640" height="640"></canvas></div>
+<div class="pitch">
+<p class="label"><svg aria-hidden="true"><use href="#star"/></svg> Связаться со студией</p>
+<h2>Обсудим<br>проект<span>?</span></h2>
+<p>Расскажите, что нужно создать и к какой дате.<br>Если есть примеры, приложите их к сообщению.</p>
+<a class="cta" href="https://t.me/Stas_G13" data-brief="проект">Написать в Telegram <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></a>
+</div></div>
+<div class="directory" id="services">
+<div class="mail"><p class="label">Почта для проектов</p><div>
+<a href="mailto:Brand.knight@yandex.ru">Brand.knight@yandex.ru</a>
+<button id="copyMail" aria-label="Скопировать почту" title="Скопировать почту"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="21" height="21"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4q-2 0-2-2V5q0-3 3-3h9q2 0 2 2v1"/></svg></button></div>
+<small role="status" id="notice"></small></div>
+<div><p class="label">Услуги</p><a href="#afishi">Анимация афиш</a><a href="#video">Видеоролики</a><a href="#posters">Дизайн афиш</a></div>
+<div><p class="label">Дизайн</p><a href="#sites">Сайты</a><a href="#brand">Айдентика</a><a href="#mascot">Персонажи</a></div>
+<div><p class="label">Студия</p><a href="#clients">Клиенты</a><a href="https://t.me/Stas_G13">Telegram <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a><a href="https://instagram.com/brandknight.design">Instagram <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a></div>
+</div>
+<div class="base"><a class="brand" href="#top"><b>BRK</b>BrandKnight</a><span>© BrandKnight 2026</span><a class="policy-link" href="/policy/">Политика конфиденциальности</a><a href="#top">Наверх ↑</a></div>
+</footer>
+</div>
+<dialog id="modal" aria-labelledby="modalName">
+<div class="modalTop"><strong id="modalName"></strong><button class="close" aria-label="Закрыть">×</button></div>
+<div id="big"></div>
+<div class="modalBottom"><button class="prev" aria-label="Назад"><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></button><a id="dialogCTA" class="cta" href="https://t.me/Stas_G13">Обсудить <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></a><button class="next" aria-label="Вперёд"><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></button></div>
+</dialog>
+    <script type="module" src="/src/landing.js"></script>
   </body>
 </html>
