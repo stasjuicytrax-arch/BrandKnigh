@@ -72,12 +72,31 @@ document.addEventListener('pointermove',e=>{
 },{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Tab')resetMouse()});
 const pitch=$('.invitation');
-pitch.onpointermove=e=>{
- if(rm.matches||e.pointerType!=='mouse')return;
- const box=pitch.getBoundingClientRect();
- pitch.style.setProperty('--sx',(e.clientX-box.left)+'px');
- pitch.style.setProperty('--sy',(e.clientY-box.top)+'px');
-};
+let dotTimer;
+function lightDots(point) {
+ clearTimeout(dotTimer);
+ pitch.classList.remove('dots-fade');
+ const box = pitch.getBoundingClientRect();
+ pitch.style.setProperty('--sx', (point.clientX - box.left) + 'px');
+ pitch.style.setProperty('--sy', (point.clientY - box.top) + 'px');
+}
+pitch.addEventListener('pointermove', e => {
+ if (e.pointerType !== 'mouse' || rm.matches) return;
+ lightDots(e);
+}, {passive:true});
+// Passive touch events keep following the finger during native page scrolling.
+function touchDots(e) {
+ if (e.touches.length !== 1) return fadeDots();
+ lightDots(e.touches[0]);
+}
+function fadeDots() {
+ clearTimeout(dotTimer);
+ dotTimer = setTimeout(() => pitch.classList.add('dots-fade'), 260);
+}
+pitch.addEventListener('touchstart', touchDots, {passive:true});
+pitch.addEventListener('touchmove', touchDots, {passive:true});
+pitch.addEventListener('touchend', fadeDots, {passive:true});
+pitch.addEventListener('touchcancel', fadeDots, {passive:true});
 let clearMsg;
 $('#copyMail').onclick=async()=>{
  const email=$('.mail a').textContent;
@@ -195,7 +214,7 @@ function expandGallery(expanded) {
   for (let i = initialCount; i < cards.childElementCount; i++) cards.children[i].hidden = !expanded;
   expandSites.hidden = count <= 0;
   expandSites.setAttribute('aria-expanded', String(expanded));
-  expandSites.querySelector('span').textContent = expanded ? 'Свернуть' : 'Показать ещё ' + count + ' работ';
+  expandSites.querySelector('span').textContent = expanded ? 'Свернуть' : 'Показать ещё ' + count + ' проектов';
 }
 function setupGallery() {
   if (compactSites.matches && !cards.childElementCount) {
