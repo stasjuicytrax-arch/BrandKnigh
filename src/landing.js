@@ -142,9 +142,8 @@ clips.forEach(([name,poster],i)=>btn($('#reels'),name,()=>selectClip(i)).append(
 $('.controls .next').onclick=()=>selectClip(step(activeClip,1,clips.length));$('.controls .prev').onclick=()=>selectClip(step(activeClip,-1,clips.length));selectClip(0,false);
 function swipe(el,cb){let start;el.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});el.addEventListener('touchend',e=>{if(!start)return;let t=e.changedTouches[0],x=t.clientX-start.clientX,y=t.clientY-start.clientY;if(Math.abs(x)>60&&Math.abs(x)>Math.abs(y)*1.6)cb(x<0?1:-1);start=null},{passive:true})}
 swipe($('.playing'),d=>selectClip(step(activeClip,d,clips.length)));
-$('#sitePicker').onchange=e=>selectSite(Number(e.target.value));
+$('#sitePicker').remove();
 function selectSite(i){
- $('#sitePicker').value=i;
 
  siteIndex=i;let [name,about,url,desk,mobile]=sites[i],isMob=device==='mobile'&&!!mobile;
  const full=sites[i][5];
@@ -155,12 +154,109 @@ function selectSite(i){
  pane.setAttribute('aria-label',photo.alt);
  $('#tip').textContent=isMob?'Первый экран на телефоне':full?'Прокрутите макет внутри окна ↓':mobile?'Первый экран':'Доступен макет для компьютера';$('#toTop').hidden=isMob||!full
 }
-sites.forEach(([name],i)=>{let b=btn($('#siteList'),name,()=>selectSite(i)),n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');b.append(n,name);$('#sitePicker').add(new Option(n.textContent+'  /  '+name,i))});
+sites.forEach(([name],i)=>{let b=btn($('#siteList'),name,()=>selectSite(i)),n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');b.append(n,name);});
 all('[data-device]').forEach(b=>b.onclick=()=>{device=b.dataset.device;selectSite(siteIndex)});$('#toTop').onclick=()=>$('.scrollSite').scrollTo({top:0,behavior:rm.matches?'auto':'smooth'});selectSite(0);
+// Mobile portfolio: use lightweight first screens, load the full project on demand.
+const compactSites = matchMedia('(max-width: 1100px)');
+const siteSection = $('#sites');
+const siteGallery = document.createElement('div');
+siteGallery.className = 'siteGallery';
+siteGallery.innerHTML = `
+  <div id="siteCards"></div>
+  <button type="button" class="cta black siteMore" aria-controls="siteCards" aria-expanded="false">
+    <span></span><i aria-hidden="true"></i>
+  </button>
+  <a class="more siteInquiry">Обсудить сайт <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>`;
+siteSection.append(siteGallery);
+brief($('.siteInquiry'), 'сайт');
+const cards = $('#siteCards'), expandSites = $('.siteMore');
+const initialCount = 6;
+function addCards(end) {
+  for (let i = cards.childElementCount; i < end; i++) {
+    const [name, , , desk] = sites[i];
+    const tile = btn(cards, 'Посмотреть сайт «' + name + '»', () => {
+      device = 'desk';
+      modalShow('sites', i);
+    });
+    tile.setAttribute('aria-haspopup','dialog');
+    const thumbnail = img(desk.replace('-full.webp', '-desktop.webp'), '');
+    thumbnail.decoding = 'async';
+    thumbnail.onerror = () => {
+      thumbnail.onerror = null;
+      if (thumbnail.getAttribute('src') !== desk) thumbnail.src = desk;
+    };
+    const caption = document.createElement('span');
+    caption.textContent = name;
+    caption.append($('.siteInquiry .arrow').cloneNode(true));
+    tile.append(thumbnail, caption);
+  }
+}
+function expandGallery(expanded) {
+  const count = sites.length - initialCount;
+  if (expanded) addCards(sites.length);
+  for (let i = initialCount; i < cards.childElementCount; i++) cards.children[i].hidden = !expanded;
+  expandSites.hidden = count <= 0;
+  expandSites.setAttribute('aria-expanded', String(expanded));
+  expandSites.querySelector('span').textContent = expanded ? 'Свернуть' : 'Показать ещё ' + count + ' работ';
+}
+function setupGallery() {
+  if (compactSites.matches && !cards.childElementCount) {
+    addCards(Math.min(initialCount, sites.length));
+    expandGallery(false);
+  }
+}
+setupGallery();
+compactSites.addEventListener('change', setupGallery);
+expandSites.onclick = () => {
+  const show = expandSites.getAttribute('aria-expanded') === 'false';
+  expandGallery(show);
+  if (show) {
+    cards.children[initialCount].focus({preventScroll:true});
+  } else {
+    expandSites.focus({preventScroll:true});
+    siteSection.scrollIntoView({block:'start',behavior:rm.matches?'instant':'smooth'});
+  }
+};
+
+// Keep the original site actions available inside the mobile lightbox.
+const caseTools = document.createElement('div');
+caseTools.className = 'caseTools';
+caseTools.innerHTML = `
+  <div class="seg" role="group" aria-label="Вид макета">
+    <button type="button" value="desk">Компьютер</button>
+    <button type="button" value="mobile">Телефон</button>
+  </div>
+  <a class="more">На сайт <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>`;
+const caseDescription = document.createElement('p');
+caseDescription.className = 'caseDescription';
+big.before(caseTools);
+big.after(caseDescription);
+const caseLink = caseTools.querySelector('a');
+caseLink.addEventListener('click', () => goal('case_open',{slug:caseSlugs[modalIndex]}));
+for (const control of caseTools.querySelectorAll('button')) {
+  control.onclick = () => {
+    device = control.value;
+    modalShow('sites', modalIndex);
+  };
+}
+function updateSiteTools(kind, item) {
+  dlg.classList.toggle('caseView', kind === 'sites');
+  if (kind !== 'sites') return;
+  const [, about, url, , mobile] = item;
+  external(caseLink, url);
+  caseDescription.textContent = about;
+  caseDescription.hidden = !about;
+  caseTools.querySelector('.seg').hidden = !mobile;
+  for (const control of caseTools.querySelectorAll('button')) press(control, control.value === device);
+  dlg.scrollTop = 0;
+}
+
+
 let groups={posters,art,clips,sites},origin=null;
 function modalShow(kind,i){
  if(kind==='clips')goal('video_open',{id:clips[i][2].split('/').at(-2)});
  modalKind=kind;modalIndex=i;const item=groups[kind][i],name=item[0];
+ updateSiteTools(kind,item);
  $('#modalName').textContent=name;dlg.classList.toggle('wide',kind==='sites'&&(device==='desk'||!item[4]));
  brief($('#dialogCTA'),{posters:'дизайн афиши',art:'дизайн',clips:'ролик',sites:'сайт'}[kind],name);
  big.replaceChildren();let v;
