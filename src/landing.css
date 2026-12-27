@@ -104,9 +104,17 @@ header.small #menu{opacity:1;visibility:visible}
 @keyframes openMenu{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
 .drawer{margin:auto;min-height:100%;width:min(90%,920px);padding:108px 0 6vh;display:flex;flex-direction:column;justify-content:center;gap:26px}
 .drawer nav{display:grid;counter-reset:item;gap:0}
-.drawer a:not(.cta){border-top:1px solid var(--line);display:flex;align-items:baseline;gap:4vw;padding:.15em 0;letter-spacing:-.055em;font:720 min(7vh,8vw,77px)/1.16 var(--u);text-transform:uppercase}
+.drawer nav a{border-top:1px solid var(--line);display:flex;align-items:baseline;gap:4vw;padding:.15em 0;letter-spacing:-.055em;font:720 min(7vh,8vw,77px)/1.16 var(--u);text-transform:uppercase}
 .drawer nav a:before{counter-increment:item;content:counter(item,decimal-leading-zero);font:500 14px var(--o);color:var(--lime);letter-spacing:0}
 .drawer nav a:hover{color:var(--lime)}
+.drawerContacts{display:flex;align-items:center;gap:12px}
+.drawerInstagram{display:none}
+@media(max-width:1023px){
+ .drawerInstagram{display:grid;place-items:center;flex:none;width:56px;aspect-ratio:1;border:1px solid #d2ff1f66;border-radius:50%;background:#d2ff1f0d;color:var(--lime);transition:background .2s,color .2s,transform .2s}
+ .drawerInstagram:is(:hover,:focus-visible,:active){background:var(--lime);color:var(--black)}
+ .drawerInstagram:active{transform:scale(.94)}
+}
+@media(max-width:740px){.drawerInstagram{width:48px}}
 @media(max-width:1023px){header #links,header .headcta{display:none}header{top:12px}.wrap{padding-top:82px}}
 @media(max-width:740px){header.small{width:226px;height:56px}header #menu{top:6px;right:5px}.wrap{padding-top:77px}}
 
