@@ -325,13 +325,13 @@ footer{margin-top:0;border:0;padding:0;--inner:min(93%,1560px)}
 .drawing canvas,.drawing img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .drawing.ready img{display:none}
 .drawing:before{position:absolute;inset:0;content:"";background:radial-gradient(closest-side,#caff1f1f,transparent 95%)}
-.drawing img{animation:turnMark 32s linear infinite}
-.drawing canvas{filter:drop-shadow(0 10px 18px #0007)}
+@media(prefers-reduced-motion:no-preference){.drawing img{animation:dialogFloat 6s ease-in-out infinite}body.motion-paused .drawing img{animation-play-state:paused}}
+.drawing canvas,.drawing img{filter:drop-shadow(0 10px 18px #0007)}
 .invitation:before{mask-image:linear-gradient(to right,#000, #0007 60%,#000)}
 @media(max-width:740px){.drawing{width:min(82vw,425px);left:50%;top:auto;bottom:4vw;transform:translateX(-50%)}.pitch{padding-bottom:min(90vw,495px)}}
 
 
-@keyframes turnMark{to{transform:rotate(360deg)}}
+@keyframes dialogFloat{50%{transform:translateY(-1.5%) rotate(3deg)}}
 .drawing:not(.ready) canvas{visibility:hidden}
 #reels button:focus-visible{outline-offset:1px}
 @media(min-width:741px){.drawing{max-width:51em}.film{grid-template-columns:min(33%,36vh) minmax(0,1fr)}}
