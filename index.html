@@ -30,6 +30,7 @@
     <!-- /Yandex.Metrika counter -->
     <link rel="canonical" href="https://brandknight.ru/" />
     <link rel="stylesheet" href="/src/landing.css" />
+    <link rel="stylesheet" href="/src/contact-form.css" />
   </head>
   <body>
     <noscript><div><img src="https://mc.yandex.ru/watch/113849245" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -142,8 +143,11 @@
 <div class="pitch">
 <p class="label"><svg aria-hidden="true"><use href="#star"/></svg> Связаться с нами</p>
 <h2>Обсудим<br>проект<span>?</span></h2>
-<p>Расскажите, что нужно создать и к какой дате.<br> Если есть примеры, приложите их к сообщению.</p>
-<a class="cta" href="https://t.me/Stas_G13" data-brief="проект">Написать в Telegram <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></a>
+<p>Расскажите, что нужно создать и к какой дате.<br> Если есть примеры, добавьте ссылки в сообщение.</p>
+<div class="bk-contact-actions">
+  <button type="button" class="cta" id="bk-open-inquiry" aria-haspopup="dialog" aria-controls="bk-inquiry-dialog">Оставить заявку <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></button>
+  <a class="bk-telegram-link" href="https://t.me/Stas_G13" data-brief="проект">Написать в Telegram <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
+</div>
 </div></div>
 <div class="directory" id="services">
 <div class="mail"><p class="label">Почта для проектов</p><div>
@@ -157,11 +161,42 @@
 <div class="base"><a class="brand" href="#top"><b>BRK</b>BrandKnight</a><span>© BrandKnight 2026</span><a class="policy-link" href="/policy/">Политика конфиденциальности</a><a href="#top">Наверх ↑</a></div>
 </footer>
 </div>
+<dialog id="bk-inquiry-dialog" aria-labelledby="bk-inquiry-title">
+  <div class="bk-inquiry-shell">
+    <button type="button" class="bk-inquiry-close bk-inquiry-mobile-close" data-bk-close aria-label="Закрыть форму">×</button>
+    <div class="bk-inquiry-brand">
+      <div class="bk-inquiry-mark"><b>BRK</b>BrandKnight</div>
+      <div><h2 id="bk-inquiry-title">Давайте <span>начнём.</span></h2><p>Расскажите о задаче. Обсудим детали по почте.</p></div>
+      <svg class="bk-inquiry-graphic" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M29 67 67 29M29 29h38v38"/></svg>
+    </div>
+    <div class="bk-inquiry-main">
+      <div class="bk-inquiry-top"><h3>Ваша заявка</h3><button type="button" class="bk-inquiry-close" data-bk-close aria-label="Закрыть форму">×</button></div>
+      <form class="bk-inquiry-form" data-endpoint="https://brandknight-inquiries.ngperm.workers.dev/" data-sitekey="0x4AAAAAAHF8KgP9CiOD_KG4" method="post">
+        <div class="bk-inquiry-fields">
+          <div class="bk-inquiry-field"><label for="bk-name">Ваше имя</label><input id="bk-name" class="ym-disable-keys" name="name" type="text" autocomplete="name" placeholder="Ваше имя" required minlength="2" maxlength="100"></div>
+          <div class="bk-inquiry-field"><label for="bk-email">Ваша почта</label><input id="bk-email" class="ym-disable-keys" name="email" type="email" spellcheck="false" autocapitalize="off" autocomplete="email" placeholder="name@example.ru" required maxlength="254"></div>
+          <div class="bk-inquiry-field is-message"><label for="bk-message">Чем мы можем вам помочь?</label><textarea id="bk-message" class="ym-disable-keys" name="message" rows="5" placeholder="Несколько слов о вашем проекте…" required minlength="10" maxlength="3000"></textarea></div>
+        </div>
+        <div class="bk-trap" aria-hidden="true"><label for="bk-website">Оставьте поле пустым</label><input id="bk-website" class="ym-disable-keys" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="bk-inquiry-bottom"><div class="bk-inquiry-verification"></div>
+          <div class="bk-inquiry-privacy">
+            <label><input type="checkbox" class="ym-disable-keys" name="consent" required><span>Я даю согласие на обработку моих данных для ответа на заявку.</span></label>
+            <a href="/policy/" target="_blank" rel="noopener">Политика конфиденциальности</a>
+          </div>
+          <button class="bk-inquiry-send" type="submit"><span>Отправить заявку</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></button>
+          <p class="bk-inquiry-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="bk-inquiry-success" hidden><div class="bk-inquiry-success-mark" aria-hidden="true">✓</div><h3 tabindex="-1">Заявка отправлена</h3><p>Спасибо! Ответим на указанную почту.</p><button type="button" class="bk-inquiry-done" data-bk-close>Вернуться на сайт</button></div>
+    </div>
+  </div>
+</dialog>
 <dialog id="modal" aria-labelledby="modalName">
 <div class="modalTop"><strong id="modalName"></strong><button class="close" aria-label="Закрыть">×</button></div>
 <div id="big"></div>
 <div class="modalBottom"><button class="prev" aria-label="Назад"><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></button><a id="dialogCTA" class="cta" href="https://t.me/Stas_G13">Обсудить <i><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></i></a><button class="next" aria-label="Вперёд"><svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></button></div>
 </dialog>
     <script type="module" src="/src/landing.js"></script>
+    <script type="module" src="/src/contact-form.js"></script>
   </body>
 </html>
