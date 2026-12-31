@@ -239,11 +239,11 @@ expandSites.onclick = () => {
 const caseTools = document.createElement('div');
 caseTools.className = 'caseTools';
 caseTools.innerHTML = `
+  <a class="visitSite">На сайт <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>
   <div class="seg" role="group" aria-label="Вид макета">
     <button type="button" value="desk">Компьютер</button>
     <button type="button" value="mobile">Телефон</button>
-  </div>
-  <a class="more">На сайт <svg class="arrow" aria-hidden="true"><use href="#arr"/></svg></a>`;
+  </div>`;
 const caseDescription = document.createElement('p');
 caseDescription.className = 'caseDescription';
 big.before(caseTools);
@@ -253,6 +253,7 @@ caseLink.addEventListener('click', () => goal('case_open',{slug:caseSlugs[modalI
 for (const control of caseTools.querySelectorAll('button')) {
   control.onclick = () => {
     device = control.value;
+    if (!compactSites.matches) selectSite(modalIndex);
     modalShow('sites', modalIndex);
   };
 }
